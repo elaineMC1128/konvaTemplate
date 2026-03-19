@@ -8,7 +8,7 @@ let stageContainerWidth = stageContainer.offsetWidth;
 let stageContainerHeight = stageContainer.offsetHeight;
 //console.log(stageContainerHeight);
 //set default circle color
-let circleColour = "red";
+let circleColour = "black";
 
 // create the konva stage
 const stage = new Konva.Stage({
