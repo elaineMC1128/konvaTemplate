@@ -37,3 +37,58 @@ function drawNewCircle() {
 }
 
 circleButton.addEventListener("click", drawNewCircle);
+
+
+// drawing feature
+// feature analysis
+// what is the user goal? trying to draw a picture
+// what is the represented model? cursor on the canvas : defined canvas : brush select : brush on?
+// color? or would that be its own system?
+// how does it behave?
+// move our cursor onto canvas, press mouse button down, move mouse, release mouse button
+// what is the implemented model? create a new line when mouse button down, add to that line when mouse moves
+// how does it interact with other feature?
+// color, images for the brush, eraser, uploaded images
+
+// keep track of when button is held
+let isDrawing = false;
+let lastLine;
+
+//user presses mouse botton
+function drawMouseDown(){
+    isDrawing = true;
+    const pos = stage.getPointerPosition();
+    lastLine = new Konva.Line({
+        stroke: "red",
+        strokeWidth: 5,
+        lineCap: "round",
+        lineJoin: "round",
+        points: [pox.x, pos.y, pos.x, pos.y]
+    })
+    firstLayer.add(lastLine);
+}
+// add function to mousedown event
+stage.on("mousedown", drawMouseDown);
+
+//users move their mouse
+function drawMouseMove(){
+    console.log(Date.now());
+    // don't run if not drawing
+    if (isDrawing === false){
+        return;
+    }
+    // if isDrawing is true
+    const pos = stage.getPointerPosition();
+    let newPoints = lastLine.points().concat([pos.x, pos.y]);
+    lastLine.points(newPoints);
+}
+// add function to mousemove event
+stage.on("mousemove", drawMouseMove);
+
+//user release mouse button
+function drawMouseUp(){
+    isDrawing = false;
+}
+// add function to mouseup event
+// stage.on("mouseup", drawMouseUp);
+window.addEventListener("mouseup", drawMouseUp);
